@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 2 — Theme Toggle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0f0e0c;
+      --surface: #1a1915;
+      --border:  #2e2b24;
+      --text:    #f0ebe2;
+      --muted:   #5a5548;
+      --accent:  #c8955a;
+    }
+
+    [data-theme="light"] {
+      --bg:      #f5f0e8;
+      --surface: #ffffff;
+      --border:  #e0d9cc;
+      --text:    #1a1714;
+      --muted:   #9a9080;
+      --accent:  #b85c2b;
+    }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    .card {
+      text-align: center;
+      padding: 64px 56px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+      transition: all 0.4s;
+      min-width: 360px;
+    }
+
+    .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      transition: color 0.4s;
+    }
+
+    .sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 44px; transition: color 0.4s; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .toggle-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+      min-width: 44px;
+      transition: color 0.3s;
+    }
+
+    .toggle-label.active { color: var(--accent); font-weight: 600; }
+
+    .switch { position: relative; width: 60px; height: 30px; cursor: pointer; }
+    .switch input { display: none; }
+
+    .track {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 15px;
+      transition: background 0.3s;
+    }
+
+    .switch input:checked + .track { background: var(--accent); }
+
+    .knob {
+      position: absolute;
+      top: 5px; left: 5px;
+      width: 20px; height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .switch input:checked ~ .knob { transform: translateX(30px); }
+
+    .theme-icon { font-size: 2rem; display: block; margin-top: 32px; transition: transform 0.4s; }
+    .hint { margin-top: 12px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="label">Exercise 02 — Theme Toggle</p>
+    <h1>Theme Switcher</h1>
+    <p class="sub">Toggle between dark and light mode</p>
+
+    <div class="toggle-row">
+      <span class="toggle-label active" id="dark-lbl">🌙 Dark</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle" />
+        <div class="track"></div>
+        <div class="knob"></div>
+      </label>
+      <span class="toggle-label" id="light-lbl">☀️ Light</span>
+    </div>
+
+    <span class="theme-icon" id="icon">🌙</span>
+    <p class="hint" id="hint">Currently in dark mode</p>
+  </div>
+
+  <script>
+    const toggle   = document.getElementById('toggle');
+    const icon     = document.getElementById('icon');
+    const hint     = document.getElementById('hint');
+    const darkLbl  = document.getElementById('dark-lbl');
+    const lightLbl = document.getElementById('light-lbl');
+
+    toggle.addEventListener('change', () => {
+      const isLight = toggle.checked;
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      icon.textContent = isLight ? '☀️' : '🌙';
+      hint.textContent = `Currently in ${isLight ? 'light' : 'dark'} mode`;
+      darkLbl.classList.toggle('active', !isLight);
+      lightLbl.classList.toggle('active', isLight);
+    });
+  </script>
+</body>
+</html>

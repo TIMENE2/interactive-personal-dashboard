@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 3 — Live Input Greeting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: #726957;
+      color: #f0ebe2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: #252525;
+      border: 1px solid #2e2b24;
+      border-radius: 20px;
+      padding: 52px 44px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+
+    .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c8955a;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 32px;
+      color: #f0ebe2;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #5a5548;
+      font-weight: 500;
+    }
+
+    .field input {
+      background: #0f0e0c;
+      border: 1.5px solid #2e2b24;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      color: #f0ebe2;
+      font-family: 'Instrument Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus { border-color: #c8955a; }
+    .field input::placeholder { color: #3a3530; }
+
+    /* Live message box */
+    .live-box {
+      margin-top: 32px;
+      padding: 22px 24px;
+      background: #0f0e0c;
+      border: 1px solid #2e2b24;
+      border-radius: 14px;
+      min-height: 72px;
+      transition: border-color 0.3s;
+    }
+
+    .live-box.has-content { border-color: #c8955a; }
+
+    .live-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #c8955a;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    #live-msg {
+      font-size: 1.05rem;
+      color: #f0ebe2;
+      line-height: 1.5;
+      min-height: 1.5em;
+    }
+
+    #live-msg .name-part  { color: #c8955a; font-weight: 600; }
+    #live-msg .email-part { color: #80b4e0; font-weight: 600; }
+
+    .placeholder-msg { color: #3a3530; font-style: italic; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="label">Exercise 03 — Live Input</p>
+    <h1>Live Greeting</h1>
+
+    <div class="field">
+      <label for="name-input">Your Name</label>
+      <input type="text" id="name-input" placeholder="e.g. Alex" />
+    </div>
+
+    <div class="field">
+      <label for="email-input">Your Email</label>
+      <input type="email" id="email-input" placeholder="e.g. alex@email.com" />
+    </div>
+
+    <div class="live-box" id="live-box">
+      <p class="live-tag">Live Preview</p>
+      <p id="live-msg"><span class="placeholder-msg">Start typing to see your greeting…</span></p>
+    </div>
+  </div>
+
+  <script>
+    const nameInput  = document.getElementById('name-input');
+    const emailInput = document.getElementById('email-input');
+    const liveMsg    = document.getElementById('live-msg');
+    const liveBox    = document.getElementById('live-box');
+
+    function updateGreeting() {
+      const name  = nameInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if (!name && !email) {
+        liveMsg.innerHTML = '<span class="placeholder-msg">Start typing to see your greeting…</span>';
+        liveBox.classList.remove('has-content');
+        return;
+      }
+
+      liveBox.classList.add('has-content');
+
+      let msg = 'Hello';
+
+      if (name) {
+        msg += `, <span class="name-part">${name}</span>`;
+      }
+
+      msg += '!';
+
+      if (email) {
+        msg += ` Your email is <span class="email-part">${email}</span>.`;
+      }
+
+      liveMsg.innerHTML = msg;
+    }
+
+    nameInput.addEventListener('input', updateGreeting);
+    emailInput.addEventListener('input', updateGreeting);
+  </script>
+</body>
+</html>

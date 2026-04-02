@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 4 — Interactive Counter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: #918265;
+      color: #f0ebe2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      text-align: center;
+      padding: 64px 72px;
+      background: #22211d;
+      border: 1px solid #2e2b24;
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+
+    .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffffff;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+    }
+
+    /* Counter display */
+    .counter-display {
+      position: relative;
+      margin-bottom: 44px;
+    }
+
+    #count {
+      font-family: 'Syne', sans-serif;
+      font-size: 7rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #f0ebe2;
+      transition: color 0.3s, transform 0.15s;
+      display: block;
+    }
+
+    #count.pos { color: #78c87a; }
+    #count.neg { color: #e07070; }
+    #count.bump { transform: scale(1.12); }
+
+    .counter-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5a5548;
+      margin-top: 10px;
+    }
+
+    /* Buttons */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .ctrl-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid #2e2b24;
+      background: #5f5a51;
+      color: #f0ebe2;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ctrl-btn:hover { border-color: #c8955a; color: #c8955a; transform: scale(1.08); }
+    .ctrl-btn:active { transform: scale(0.94); }
+
+    #reset-btn {
+      padding: 10px 24px;
+      border-radius: 10px;
+      border: 1.5px solid #2e2b24;
+      background: transparent;
+      color: #5a5548;
+      font-size: 0.82rem;
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    #reset-btn:hover { border-color: #5a5548; color: #f0ebe2; }
+
+    .history {
+      margin-top: 36px;
+      font-size: 0.78rem;
+      color: #f8f4f1;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="label">Exercise 04 — Counter</p>
+    <h1>Interactive Counter</h1>
+
+    <div class="counter-display">
+      <span id="count">0</span>
+      <p class="counter-label">Current value</p>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" id="dec-btn" title="Decrement">−</button>
+      <button id="reset-btn">Reset</button>
+      <button class="ctrl-btn" id="inc-btn" title="Increment">+</button>
+    </div>
+
+    <p class="history" id="history">No changes yet</p>
+  </div>
+
+  <script>
+    let count   = 0;
+    let changes = 0;
+
+    const countEl   = document.getElementById('count');
+    const historyEl = document.getElementById('history');
+
+    function bump() {
+      countEl.classList.add('bump');
+      setTimeout(() => countEl.classList.remove('bump'), 150);
+    }
+
+    function render() {
+      countEl.textContent = count;
+      countEl.classList.remove('pos', 'neg');
+      if (count > 0) countEl.classList.add('pos');
+      if (count < 0) countEl.classList.add('neg');
+      historyEl.textContent = changes === 0
+        ? 'No changes yet'
+        : `${changes} change${changes !== 1 ? 's' : ''} made`;
+    }
+
+    document.getElementById('inc-btn').addEventListener('click', () => {
+      count++; changes++;
+      bump(); render();
+    });
+
+    document.getElementById('dec-btn').addEventListener('click', () => {
+      count--; changes++;
+      bump(); render();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      count = 0; changes++;
+      bump(); render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 1 — Greeting Header</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: #958667;
+      color: #f0ebe2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      text-align: center;
+      padding: 64px 56px;
+      background: #1a1915;
+      border: 1px solid #2e2b24;
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+
+    .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c8955a;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    #greeting {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 800;
+      color: #f0ebe2;
+      line-height: 1;
+      transition: all 0.4s cubic-bezier(.4,0,.2,1);
+      margin-bottom: 40px;
+    }
+
+    #greeting.changed { color: #c8955a; }
+
+    button {
+      background: #c8955a;
+      color: #0f0e0c;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-size: 0.9rem;
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover { background: #dba66e; transform: translateY(-2px); }
+    button:active { transform: scale(0.97); }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 0.78rem;
+      color: #5a5548;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="label">Exercise 01 — Greeting Header</p>
+    <h1 id="greeting">Hello!</h1>
+    <button id="btn">Change Greeting</button>
+    <p class="hint" id="hint">Click the button to see the magic</p>
+  </div>
+
+  <script>
+    const greeting = document.getElementById('greeting');
+    const btn      = document.getElementById('btn');
+    const hint     = document.getElementById('hint');
+
+    let toggled = false;
+
+    btn.addEventListener('click', () => {
+      toggled = !toggled;
+      greeting.textContent = toggled ? 'Welcome!' : 'Hello!';
+      greeting.classList.toggle('changed', toggled);
+      btn.textContent  = toggled ? 'Reset Greeting' : 'Change Greeting';
+      hint.textContent = toggled ? 'Greeting updated ✓' : 'Click the button to see the magic';
+    });
+  </script>
+</body>
+</html>
